@@ -69,7 +69,7 @@ lemma semiScheme_iff (ϱm ϱp : ℝ) (rm : Cm → ℝ) (rp : Cp → ℝ) (Φ : P
   unfold SemiScheme Scheme
   rw [eq_sub_iff_add_eq', eq_sub_iff_add_eq']
 
-/-- Eq. (29). -/
+/-- Eq. (30). -/
 theorem weak_unsteady (ϱm ϱp : ℝ) (rm : Cm → ℝ) (rp : Cp → ℝ) (Φ : Pair Cm Cp I)
     (dm : Cm → ℝ) (dp : Cp → ℝ) :
     T.SemiScheme ϱm ϱp rm rp Φ dm dp ↔ T.InX Φ ∧ ∀ Ψ, T.InX Ψ →
@@ -91,7 +91,7 @@ theorem weak_unsteady (ϱm ϱp : ℝ) (rm : Cm → ℝ) (rp : Cp → ℝ) (Φ : 
 def energy (ϱm ϱp : ℝ) (Φ : Pair Cm Cp I) : ℝ :=
   1 / 2 * (ϱm * T.neg.innerM Φ.m.M Φ.m.M + 1 / T.lam * (ϱp * T.pos.innerM Φ.p.M Φ.p.M))
 
-/-- Eq. (30). -/
+/-- Eq. (31). -/
 theorem energy_rate (ϱm ϱp : ℝ) (Φ : ℝ → Pair Cm Cp I) (dm : Cm → ℝ) (dp : Cp → ℝ)
     (t : ℝ) (hdm : ∀ K, HasDerivAt (fun s => (Φ s).m.M K) (dm K) t)
     (hdp : ∀ K, HasDerivAt (fun s => (Φ s).p.M K) (dp K) t)

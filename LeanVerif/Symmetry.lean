@@ -25,7 +25,7 @@ def constMode (c : ℝ) : Pair Cm Cp I := ⟨const c, const (T.lam * c)⟩
 lemma InX_constMode (c : ℝ) : T.InX (T.constMode c) := by
   unfold InX constMode; funext i; simp
 
-/-- Eq. (25). -/
+/-- Eq. (26). -/
 theorem a_self_nonneg (Ψ : Pair Cm Cp I) : 0 ≤ T.a Ψ Ψ := by
   unfold a
   have h1 := T.neg.innerE_self_nonneg (T.neg.grad Ψ.m)

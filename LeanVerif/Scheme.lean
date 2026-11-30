@@ -138,7 +138,7 @@ variable {Cm Fm Cp Fp I : Type*} [Fintype Cm] [Fintype Fm] [Fintype Cp] [Fintype
   [DecidableEq Cm] [DecidableEq Fm] [DecidableEq Cp] [DecidableEq Fp] [DecidableEq I]
 variable (T : TwoPhase Cm Fm Cp Fp I)
 
-/-- Trace law, eq. (21). -/
+/-- Trace law, eq. (22). -/
 def InX (Ψ : Pair Cm Cp I) : Prop := Ψ.p.Γ = T.lam • Ψ.m.Γ
 
 lemma InX_zero : T.InX 0 := by simp [InX]
@@ -152,7 +152,7 @@ lemma InX_sub {Φ Ψ : Pair Cm Cp I} (hΦ : T.InX Φ) (hΨ : T.InX Ψ) : T.InX (
 lemma InX_smul (c : ℝ) {Φ : Pair Cm Cp I} (hΦ : T.InX Φ) : T.InX (c • Φ) := by
   unfold InX at *; simp [hΦ, smul_comm c T.lam]
 
-/-- Bilinear form a, eq. (22). -/
+/-- Bilinear form a, eq. (23). -/
 def a (Φ Ψ : Pair Cm Cp I) : ℝ :=
   T.km * T.neg.innerE (T.neg.grad Φ.m) (T.neg.grad Ψ.m)
     + 1 / T.lam * (T.kp * T.pos.innerE (T.pos.grad Φ.p) (T.pos.grad Ψ.p))
@@ -193,12 +193,12 @@ lemma a_smul_right (c : ℝ) (Φ Ξ : Pair Cm Cp I) : T.a Ξ (c • Φ) = c * T.
 def Qm (Φ : Pair Cm Cp I) : Fm → ℝ := fun σ => -T.km * T.neg.grad Φ.m σ
 def Qp (Φ : Pair Cm Cp I) : Fp → ℝ := fun σ => -T.kp * T.pos.grad Φ.p σ
 
-/-- Scheme (20) with zero boundary and interface data. -/
+/-- Scheme (21) with zero boundary and interface data. -/
 def Scheme (rm : Cm → ℝ) (rp : Cp → ℝ) (Φ : Pair Cm Cp I) : Prop :=
   T.neg.divM (T.Qm Φ) = rm ∧ T.pos.divM (T.Qp Φ) = rp
     ∧ T.neg.divΓ (T.Qm Φ) + T.pos.divΓ (T.Qp Φ) = 0 ∧ T.InX Φ
 
-/-- Right-hand side of eq. (23). -/
+/-- Right-hand side of eq. (24). -/
 def rhs (rm : Cm → ℝ) (rp : Cp → ℝ) (Ψ : Pair Cm Cp I) : ℝ :=
   T.neg.innerM rm Ψ.m.M + 1 / T.lam * T.pos.innerM rp Ψ.p.M
 
@@ -226,7 +226,7 @@ lemma rhs_zero (Ψ : Pair Cm Cp I) : T.rhs 0 0 Ψ = 0 := by
 lemma innerΓ_pos (f g : I → ℝ) : T.pos.innerΓ f g = T.neg.innerΓ f g := by
   unfold Phase.innerΓ; rw [T.G_eq]
 
-/-- Eq. (24). -/
+/-- Eq. (25). -/
 theorem residuals (rm : Cm → ℝ) (rp : Cp → ℝ) (Φ Ψ : Pair Cm Cp I) (hΨ : T.InX Ψ) :
     T.neg.innerM (T.neg.divM (T.Qm Φ) - rm) Ψ.m.M
       + 1 / T.lam * T.pos.innerM (T.pos.divM (T.Qp Φ) - rp) Ψ.p.M

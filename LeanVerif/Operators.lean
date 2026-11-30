@@ -67,7 +67,7 @@ def const (c : ℝ) : Field C I := ⟨fun _ => c, fun _ => c⟩
 @[simp] lemma const_M (c : ℝ) (K : C) : (const c : Field C I).M K = c := rfl
 @[simp] lemma const_Γ (c : ℝ) (i : I) : (const c : Field C I).Γ i = c := rfl
 
-/-! ### L2 products, eq. (14) -/
+/-! ### L2 products, eq. (15) -/
 
 def innerM (Φ Ψ : C → ℝ) : ℝ := ∑ K, P.V K * Φ K * Ψ K
 
@@ -87,7 +87,7 @@ lemma innerM_single (Φ : C → ℝ) (K : C) : P.innerM Φ (Pi.single K 1) = P.V
 lemma innerΓ_single (Φ : I → ℝ) (i : I) : P.innerΓ Φ (Pi.single i 1) = P.G i * Φ i := by
   simp [innerΓ, Pi.single_apply]
 
-/-! ### Divergence, eq. (15) -/
+/-! ### Divergence, eq. (16) -/
 
 def divWet (Q : F → ℝ) (K : C) : ℝ := ∑ σ, P.ne K σ * P.A σ * Q σ
 
@@ -104,7 +104,7 @@ def divM (Q : F → ℝ) : C → ℝ := fun K => P.divK Q K / P.V K
 
 def divΓ (Q : F → ℝ) : I → ℝ := fun i => P.divΓK Q (P.ι i) / P.G i
 
-/-- Bulk divergence in the form printed in eq. (15). -/
+/-- Bulk divergence in the form printed in eq. (16). -/
 theorem divK_eq_sections {D : Type*} [Fintype D] (Q : F → ℝ) (K : C) (lo hi : D → F)
     (hne : ∀ σ, P.ne K σ = ∑ α, ((if σ = hi α then 1 else 0) - (if σ = lo α then 1 else 0)))
     (hB : ∀ α, P.B K (lo α) = P.B K (hi α)) :
@@ -117,7 +117,7 @@ theorem divK_eq_sections {D : Type*} [Fintype D] (Q : F → ℝ) (K : C) (lo hi 
     Finset.mem_univ, ↓reduceIte, hB]
   ring
 
-/-- Interface divergence in the form printed in eq. (15). -/
+/-- Interface divergence in the form printed in eq. (16). -/
 theorem divΓK_eq_sections {D : Type*} [Fintype D] (Q : F → ℝ) (K : C) (lo hi : D → F)
     (hne : ∀ σ, P.ne K σ = ∑ α, ((if σ = hi α then 1 else 0) - (if σ = lo α then 1 else 0)))
     (hB : ∀ α, P.B K (lo α) = P.B K (hi α)) :
@@ -130,7 +130,7 @@ theorem divΓK_eq_sections {D : Type*} [Fintype D] (Q : F → ℝ) (K : C) (lo h
   simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
     Finset.mem_univ, ↓reduceIte, hB]
 
-/-! ### Gradient, eqs. (17)-(18) -/
+/-! ### Gradient, eqs. (18)-(19) -/
 
 /-- Trace extended by zero to the cells without interface. -/
 def Γext (ΦΓ : I → ℝ) (K : C) : ℝ :=
@@ -218,7 +218,7 @@ lemma sum_two {α : Type*} [Fintype α] [DecidableEq α] (g : α → ℝ) (a b :
   rw [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq']
   simp
 
-/-- Eq. (17) as printed, for s = K|L. -/
+/-- Eq. (18) as printed, for s = K|L. -/
 theorem W_mul_grad_of_twoCells (Φ : Field C I) {σ : F} {K L : C} (h : P.TwoCells σ K L) :
     P.W σ * P.grad Φ σ
       = P.B L σ * Φ.M L - P.B K σ * Φ.M K
@@ -229,7 +229,7 @@ theorem W_mul_grad_of_twoCells (Φ : Field C I) {σ : F} {K L : C} (h : P.TwoCel
   rw [sum_two (fun M => P.B M σ * Φ.M M + (P.A σ - P.B M σ) * P.Γext Φ.Γ M) K L hKL]
   ring
 
-/-! ### Theorem 2, eq. (19) -/
+/-! ### Theorem 2, eq. (20) -/
 
 lemma innerM_divM (f : C → ℝ) (Q : F → ℝ) :
     P.innerM f (P.divM Q) = ∑ K, f K * P.divK Q K := by

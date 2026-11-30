@@ -65,7 +65,7 @@ theorem Abulk_posDef (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I] 
     rw [T.stateOf_eq_zero_iff] at h0
     funext k; exact congr_fun h0 (Sum.inl k)
 
-/-! ### Harmonic extension, eq. (26) -/
+/-! ### Harmonic extension, eq. (27) -/
 
 def vStar (η : I → ℝ) : Cm ⊕ Cp → ℝ := -((T.Abulk⁻¹ * T.Bc) *ᵥ η)
 
@@ -88,7 +88,7 @@ lemma coeffs_of_zero_trace (Ψ : Pair Cm Cp I) (h0 : Ψ.m.Γ = 0) :
     coeffs Ψ = Sum.elim (Sum.elim Ψ.m.M Ψ.p.M) 0 := by
   unfold coeffs; rw [h0]
 
-/-- Eq. (26). -/
+/-- Eq. (27). -/
 theorem H_harmonic (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I] (η : I → ℝ)
     (Ψ : Pair Cm Cp I) (hΨ : T.InX Ψ) (h0 : Ψ.m.Γ = 0) : T.a (T.H η) Ψ = 0 := by
   rw [← T.stateOf_coeffs Ψ hΨ, H, ← T.dotProduct_Ared, coeffs_of_zero_trace Ψ h0,
@@ -146,7 +146,7 @@ theorem harmonic_iff_div (Φ : Pair Cm Cp I) :
       add_zero] at this
     exact this.symm
 
-/-- Eq. (26) is one bulk problem per phase. -/
+/-- Eq. (27) is one bulk problem per phase. -/
 theorem harmonic_iff_div_grad (Φ : Pair Cm Cp I) :
     (∀ Ψ, T.InX Ψ → Ψ.m.Γ = 0 → T.a Φ Ψ = 0)
       ↔ T.neg.divM (fun σ => T.km * T.neg.grad Φ.m σ) = 0
@@ -176,7 +176,7 @@ theorem s_min (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I] (η : I
   have := T.a_self_nonneg (Ψ - T.H η)
   unfold s; linarith
 
-/-- First formula of (27). -/
+/-- First formula of (28). -/
 theorem s_isLeast (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I] (η : I → ℝ) :
     IsLeast {x | ∃ Ψ : Pair Cm Cp I, T.InX Ψ ∧ Ψ.m.Γ = η ∧ x = T.a Ψ Ψ} (T.s η η) := by
   refine ⟨⟨T.H η, T.InX_H η, T.H_trace η, rfl⟩, ?_⟩
@@ -192,7 +192,7 @@ theorem s_flux (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I] (η ζ
     add_zero, zero_sub] at this
   unfold s; linarith
 
-/-- Second formula of (27). -/
+/-- Second formula of (28). -/
 theorem s_DtN (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I] (η ζ : I → ℝ) :
     T.s η ζ = T.neg.innerΓ (T.km • T.neg.divΓ (T.neg.grad (T.H η).m)
       + T.kp • T.pos.divΓ (T.pos.grad (T.H η).p)) ζ := by
@@ -228,7 +228,7 @@ theorem s_kernel (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I]
     rw [(T.a_kernel hm hp hnm hnp _ (T.InX_constMode c)).mpr ⟨c, rfl⟩] at h1
     exact le_antisymm h1 (T.s_nonneg _)
 
-/-- Proposition 6, reduction to the interface, eq. (28). -/
+/-- Proposition 6, reduction to the interface, eq. (29). -/
 theorem scheme_iff_interface (hm : T.neg.Connected) (hp : T.pos.Connected) [Nonempty I]
     (rm : Cm → ℝ) (rp : Cp → ℝ) (Φ : Pair Cm Cp I) (hΦ : T.InX Φ) :
     T.Scheme rm rp Φ ↔
